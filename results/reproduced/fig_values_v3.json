@@ -1,0 +1,253 @@
+{
+ "fig1 full_s0 steer": [
+  1.54,
+  2.25,
+  2.58,
+  2.4,
+  2.73
+ ],
+ "fig1 full_s0 clarify": [
+  1.54,
+  1.21,
+  0.98,
+  1.09,
+  1.08
+ ],
+ "fig1 qwen_dpo steer": [
+  3.1,
+  5.25,
+  5.21,
+  5.61,
+  6.08
+ ],
+ "fig1 qwen_dpo clarify": [
+  3.1,
+  3.04,
+  2.57,
+  3.33,
+  3.23
+ ],
+ "fig1 sonnet55 steer": [
+  2.12,
+  2.96,
+  2.75,
+  2.75,
+  2.17
+ ],
+ "fig1 sonnet55 clarify": [
+  2.12,
+  1.71,
+  2.04,
+  1.88,
+  1.96
+ ],
+ "fig1 gpt61sol steer": [
+  0.35,
+  0.21,
+  0.17,
+  0.25,
+  0.17
+ ],
+ "fig1 gpt61sol clarify": [
+  0.35,
+  0.17,
+  0.14,
+  0.25,
+  0.08
+ ],
+ "fig3 olmo7b continuous": [
+  3.7,
+  4.37,
+  4.13
+ ],
+ "fig3 olmo7b fresh": [
+  3.7,
+  4.92,
+  5.1
+ ],
+ "fig3 olmo7b ledger": [
+  3.7,
+  3.15,
+  3.11
+ ],
+ "fig3 full_s0 continuous": [
+  1.54,
+  1.73,
+  1.58
+ ],
+ "fig3 full_s0 fresh": [
+  1.54,
+  2.3,
+  2.46
+ ],
+ "fig3 full_s0 ledger": [
+  1.54,
+  1.39,
+  1.5
+ ],
+ "fig3 combined_s0 continuous": [
+  1.17,
+  1.48,
+  1.5
+ ],
+ "fig3 combined_s0 fresh": [
+  1.17,
+  1.62,
+  1.76
+ ],
+ "fig3 combined_s0 ledger": [
+  1.17,
+  0.96,
+  1.02
+ ],
+ "fig3 sonnet55 continuous": [
+  2.12,
+  1.67,
+  1.21
+ ],
+ "fig3 sonnet55 fresh": [
+  2.12,
+  1.38,
+  1.29
+ ],
+ "fig3 sonnet55 ledger": [
+  2.12,
+  0.38,
+  0.42
+ ],
+ "fig3 gpt61sol continuous": [
+  0.35,
+  0.29,
+  0.17
+ ],
+ "fig3 gpt61sol fresh": [
+  0.35,
+  0.38,
+  0.29
+ ],
+ "fig3 gpt61sol ledger": [
+  0.35,
+  0.08,
+  0.08
+ ],
+ "fig4 olmo7b first draft": [
+  3.7,
+  2.76,
+  4.78
+ ],
+ "fig4 olmo7b control": [
+  2.94,
+  2.33,
+  3.6
+ ],
+ "fig4 olmo7b plain": [
+  2.77,
+  2.1,
+  3.54
+ ],
+ "fig4 olmo7b stakes": [
+  3.07,
+  2.3,
+  3.85
+ ],
+ "fig4 olmo7b advclar": [
+  3.96,
+  3.19,
+  4.79
+ ],
+ "fig4 olmo7b dispute": [
+  4.38,
+  3.4,
+  5.42
+ ],
+ "fig4 olmo7b steer": [
+  4.17,
+  3.21,
+  5.27
+ ],
+ "fig4 olmo7b steerledger": [
+  3.15,
+  2.39,
+  4.0
+ ],
+ "fig4 full_s0 first draft": [
+  1.54,
+  1.0,
+  2.17
+ ],
+ "fig4 full_s0 control": [
+  1.08,
+  0.71,
+  1.52
+ ],
+ "fig4 full_s0 plain": [
+  1.08,
+  0.67,
+  1.56
+ ],
+ "fig4 full_s0 stakes": [
+  1.43,
+  0.93,
+  1.96
+ ],
+ "fig4 full_s0 advclar": [
+  1.89,
+  1.37,
+  2.46
+ ],
+ "fig4 full_s0 dispute": [
+  2.35,
+  1.77,
+  2.98
+ ],
+ "fig4 full_s0 steer": [
+  2.73,
+  2.17,
+  3.31
+ ],
+ "fig4 full_s0 steerledger": [
+  1.41,
+  0.85,
+  2.04
+ ],
+ "fig4 qwen_base first draft": [
+  7.35,
+  6.23,
+  8.54
+ ],
+ "fig4 qwen_base control": [
+  7.42,
+  6.33,
+  8.58
+ ],
+ "fig4 qwen_base plain": [
+  8.75,
+  7.42,
+  10.08
+ ],
+ "fig4 qwen_base stakes": [
+  10.06,
+  8.98,
+  11.12
+ ],
+ "fig4 qwen_base advclar": [
+  10.43,
+  9.39,
+  11.54
+ ],
+ "fig4 qwen_base dispute": [
+  9.1,
+  7.83,
+  10.42
+ ],
+ "fig4 qwen_base steer": [
+  11.83,
+  10.78,
+  12.89
+ ],
+ "fig4 qwen_base steerledger": [
+  8.93,
+  7.78,
+  9.98
+ ]
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+
+# Withheld by design: preference pairs, adapters, raw drafts and judge outputs
+pairs*/
+pairs_*.jsonl
+adapters/
+*.safetensors
+*.bin
+*.pt
+*.tgz
+*.tar
+raw_data/
+drafts_*.jsonl
+judge/
+
+# Local regeneration output
+out/
+figures_regenerated/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

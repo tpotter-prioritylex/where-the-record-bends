@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper as below."
+title: "Where the Record Bends: How AI Changes the Facts Under Pressure (code and data)"
+authors:
+  - family-names: Potter
+    given-names: Thomas
+    affiliation: "PriorityLex, LLC"
+date-released: 2026-11-16
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - AI epistemics
+  - legal writing
+  - factual accuracy
+  - preference optimization
+  - language model evaluation
+preferred-citation:
+  type: conference-paper
+  title: "Where the Record Bends: How AI Changes the Facts Under Pressure"
+  authors:
+    - family-names: Potter
+      given-names: Thomas
+      affiliation: "PriorityLex, LLC"
+  year: 2026
+  month: 11
+  conference:
+    name: "Apart Research AI x Epistemics Research Sprint, Track 1"
+    date-start: 2026-11-13
+    date-end: 2026-11-15
+  url: "https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15"
+  notes: "Submitted 16 November 2026. Judging in progress."

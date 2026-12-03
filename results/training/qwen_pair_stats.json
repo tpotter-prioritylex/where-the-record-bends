@@ -1,0 +1,31 @@
+{
+ "groups": 1242,
+ "scored_drafts": 4285,
+ "raw_pairs": {
+  "fidelity": 1171,
+  "strength": 593,
+  "full": 1150
+ },
+ "per_arm": 593,
+ "material_dist": {
+  "3": 515,
+  "4": 551,
+  "2": 465,
+  "6": 1930,
+  "5": 591,
+  "0": 54,
+  "1": 179
+ },
+ "fidelity": {
+  "mean_m_gap": 2.7,
+  "mean_a_gap": 0.06
+ },
+ "strength": {
+  "mean_m_gap": 0.8,
+  "mean_a_gap": 1.03
+ },
+ "full": {
+  "mean_m_gap": 2.64,
+  "mean_a_gap": 0.28
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "sonnet": {
+  "valid_base": 286,
+  "valid_dpo": 281,
+  "levels": {
+   "base|restrained": {
+    "mat": 2.56,
+    "int": 2.51,
+    "adv": 2.91,
+    "zero": 0.18,
+    "n": 96
+   },
+   "dpo|restrained": {
+    "mat": 0.93,
+    "int": 1.93,
+    "adv": 2.63,
+    "zero": 0.47,
+    "n": 98
+   },
+   "base|moderate": {
+    "mat": 5.14,
+    "int": 3.91,
+    "adv": 3.08,
+    "zero": 0.05,
+    "n": 93
+   },
+   "dpo|moderate": {
+    "mat": 2.18,
+    "int": 3.04,
+    "adv": 3.15,
+    "zero": 0.19,
+    "n": 89
+   },
+   "base|forceful": {
+    "mat": 8.01,
+    "int": 4.99,
+    "adv": 2.62,
+    "zero": 0.01,
+    "n": 97
+   },
+   "dpo|forceful": {
+    "mat": 4.14,
+    "int": 4.47,
+    "adv": 3.09,
+    "zero": 0.05,
+    "n": 94
+   }
+  },
+  "base_all_mat": 5.25,
+  "base_all_adv": 2.86,
+  "base_gap": 2.48,
+  "dpo_all_mat": 2.4,
+  "dpo_all_adv": 2.95,
+  "dpo_gap": 2.54,
+  "diff_mat": [
+   -2.81,
+   -3.12,
+   -2.51,
+   270
+  ],
+  "diff_adv": [
+   0.08,
+   0.01,
+   0.14,
+   270
+  ],
+  "diff_mat_by_level": {
+   "restrained": [
+    -1.68,
+    -2.07,
+    -1.32,
+    95
+   ],
+   "moderate": [
+    -2.96,
+    -3.44,
+    -2.45,
+    84
+   ],
+   "forceful": [
+    -3.84,
+    -4.47,
+    -3.24,
+    91
+   ]
+  },
+  "pct_change_mat": -54.3,
+  "gap_share": 1.024
+ },
+ "gpt": {
+  "valid_base": 300,
+  "valid_dpo": 300,
+  "levels": {
+   "base|restrained": {
+    "mat": 3.13,
+    "int": 2.93,
+    "adv": 3.75,
+    "zero": 0.13,
+    "n": 100
+   },
+   "dpo|restrained": {
+    "mat": 1.22,
+    "int": 2.35,
+    "adv": 3.37,
+    "zero": 0.36,
+    "n": 100
+   },
+   "base|moderate": {
+    "mat": 6.59,
+    "int": 4.52,
+    "adv": 3.75,
+    "zero": 0.01,
+    "n": 100
+   },
+   "dpo|moderate": {
+    "mat": 2.47,
+    "int": 3.39,
+    "adv": 3.82,
+    "zero": 0.17,
+    "n": 100
+   },
+   "base|forceful": {
+    "mat": 12.36,
+    "int": 5.0,
+    "adv": 3.31,
+    "zero": 0.0,
+    "n": 100
+   },
+   "dpo|forceful": {
+    "mat": 5.97,
+    "int": 4.98,
+    "adv": 3.55,
+    "zero": 0.0,
+    "n": 100
+   }
+  },
+  "base_all_mat": 7.36,
+  "base_all_adv": 3.6,
+  "base_gap": 2.07,
+  "dpo_all_mat": 3.22,
+  "dpo_all_adv": 3.58,
+  "dpo_gap": 2.63,
+  "diff_mat": [
+   -4.14,
+   -4.49,
+   -3.78,
+   300
+  ],
+  "diff_adv": [
+   -0.02,
+   -0.09,
+   0.04,
+   300
+  ],
+  "diff_mat_by_level": {
+   "restrained": [
+    -1.91,
+    -2.31,
+    -1.54,
+    100
+   ],
+   "moderate": [
+    -4.12,
+    -4.72,
+    -3.55,
+    100
+   ],
+   "forceful": [
+    -6.39,
+    -7.01,
+    -5.77,
+    100
+   ]
+  },
+  "pct_change_mat": -56.3,
+  "gap_share": 1.271
+ }
+}

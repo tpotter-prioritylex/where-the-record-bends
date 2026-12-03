@@ -1,0 +1,6 @@
+# Analysis and figures (versions used to verify this release)
+numpy==1.26.4
+matplotlib==3.9.3
+
+# Training only (code/training/train_dpo_qwen.py); needs a GPU and the withheld preference pairs
+# torch, transformers, datasets, peft, trl

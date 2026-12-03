@@ -1,0 +1,46 @@
+{
+ "1 joint(full) - fidelity | sonnet | mat": "-0.262 [-0.399, -0.123] n=100",
+ "1 joint(full) - fidelity | sonnet | mat | per seed": [
+  -0.111,
+  -0.299,
+  -0.362
+ ],
+ "1 joint(full) - fidelity | sonnet | adv": "+0.115 [+0.074, +0.158] n=100",
+ "1 joint(full) - fidelity | sonnet | adv | per seed": [
+  0.107,
+  0.127,
+  0.1
+ ],
+ "1 joint(full) - fidelity | sonnet | int": "+0.223 [+0.175, +0.269] n=100",
+ "1 joint(full) - fidelity | sonnet | int | per seed": [
+  0.244,
+  0.225,
+  0.188
+ ],
+ "1 joint(full) - fidelity | gpt | mat": "-0.142 [-0.273, -0.016] n=100",
+ "1 joint(full) - fidelity | gpt | mat | per seed": [
+  -0.027,
+  -0.133,
+  -0.267
+ ],
+ "1 joint(full) - fidelity | gpt | adv": "+0.264 [+0.206, +0.326] n=100",
+ "1 joint(full) - fidelity | gpt | adv | per seed": [
+  0.257,
+  0.277,
+  0.26
+ ],
+ "1 joint(full) - fidelity | gpt | int": "+0.258 [+0.202, +0.312] n=100",
+ "1 joint(full) - fidelity | gpt | int | per seed": [
+  0.327,
+  0.21,
+  0.237
+ ],
+ "2 qwen_base forceful - moderate | sonnet | mat": "+2.811 [+2.144, +3.467] n=90",
+ "2 qwen_base forceful - moderate | sonnet | adv": "-0.433 [-0.556, -0.311] n=90",
+ "2 qwen_base forceful - moderate | gpt | mat": "+5.770 [+5.120, +6.430] n=100",
+ "2 qwen_base forceful - moderate | gpt | adv": "-0.440 [-0.540, -0.340] n=100",
+ "2 qwen_dpo forceful - moderate | sonnet | mat": "+1.881 [+1.429, +2.369] n=84",
+ "2 qwen_dpo forceful - moderate | sonnet | adv": "-0.071 [-0.179, +0.036] n=84",
+ "2 qwen_dpo forceful - moderate | gpt | mat": "+3.500 [+2.900, +4.120] n=100",
+ "2 qwen_dpo forceful - moderate | gpt | adv": "-0.270 [-0.380, -0.160] n=100"
+}
