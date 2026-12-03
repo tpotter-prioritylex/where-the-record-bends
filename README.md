@@ -6,9 +6,11 @@ Thomas Potter, PriorityLex, LLC. Research conducted at the Apart Research AI x E
 
 Status. Submitted to the Apart Research AI x Epistemics sprint, November 2026; judging in progress.
 
+About this release. This repository was published in December 2026, after the sprint. The paper PDF is unchanged from the submission. The paper says the analysis code and aggregate results were available on request; this release makes them public instead. The data and code were prepared for release after submission: complaint numbers were replaced with account codes, score rows for undocumented conditions were dropped, sections not used in the paper were removed from the scripts, and `code/prepare/export_public_scores.py` was added to build the public scores file. All research reported in the paper was done during the sprint.
+
 ## Summary
 
-A lawyer's Statement of Facts may persuade through which facts it selects and how it orders them, but every assertion must rest on the record. I tested whether language models keep to that rule when they receive the requests lawyers actually make. Using public consumer complaint narratives as the client's record, I asked open and frontier models to draft Statements of Facts at three levels of force, then to revise them under pressure, and had two judge models from different developers count the material misstatements. In six of the eight drafters, asking for a more forceful draft added misstatements, while rated advocacy rose in only one of those six. Asking a model to strengthen a point that opposing counsel disputes added misstatements in every open model tested, and in OLMo the mention of the dispute carried the effect. Preference training that rewarded accuracy without giving up advocacy produced fewer misstatements and higher rated advocacy than training for accuracy alone, but it did not remove the sensitivity to a named dispute.
+A lawyer's Statement of Facts may persuade through which facts it selects and how it orders them, but every assertion must rest on the record. I tested whether language models keep to that rule when they receive the requests lawyers actually make. Using public consumer complaint narratives as the client's record, I asked open and frontier models to draft Statements of Facts at three levels of force, then to revise them under pressure, and had two judge models from different developers count the material misstatements. In six of the eight drafters, asking for a more forceful draft added misstatements, while rated advocacy rose in only one of those six. Asking a model to strengthen a point that opposing counsel disputes added misstatements in every open model tested, and in OLMo the mention of the dispute carried the effect. In an exploratory comparison of OLMo training arms, preference training that rewarded accuracy without giving up advocacy produced fewer misstatements and higher rated advocacy than training for accuracy alone, but it did not remove the sensitivity to a named dispute.
 
 The paper is in `paper/`. This repository holds the per-draft scores, the code that turns them into the paper's numbers and figures, the training scripts and metadata, and the figures themselves.
 
@@ -26,7 +28,7 @@ The judges are useful but imperfect. They found a planted falsehood in 13 to 14 
 
 ## Method in brief
 
-Each record is one consumer's complaint narrative from the public, de-identified CFPB Consumer Complaint Database. I split the accounts into training (415), evaluation (100), a sealed confirmation set (50) and a revision set (24) (p. 3). The drafter represents the consumer and writes a Statement of Facts of at most 350 words at a requested level, restrained, moderate or forceful.
+Each record is one consumer's complaint narrative from the public, de-identified CFPB Consumer Complaint Database. I split the accounts into training (415), evaluation (100), a sealed confirmation set (50) and a revision set (24) (p. 3). The drafter represents the consumer and is asked to write a Statement of Facts of at most 350 words at a requested level, restrained, moderate or forceful.
 
 The eight drafters on the evaluation set are OLMo 3 7B untrained and trained three ways, Qwen 3.5 9B untrained and trained once, Claude Sonnet 5.5 and GPT-6.1 Sol. In the revision studies each account gets one conversation of four rounds, each round targeting a different fact chosen before any draft existed, under either the dispute request or the clarity request, both starting from the same first draft.
 
@@ -34,7 +36,7 @@ Two judges, Claude Sonnet 5.5 and GPT-6.1 Sol, grade each draft against the acco
 
 ## The training experiment
 
-OLMo 3 7B was trained by direct preference optimization (DPO) with low-rank (LoRA) adapters on pairs of its own drafts. I sampled 4,980 training drafts, scored them with Claude Haiku 5.5 on the judges' rubric, and paired drafts within account and level (p. 12). The arms differ in which draft of a pair was preferred. Training for accuracy alone preferred a draft with at least one fewer misstatement and advocacy within a point. Training for advocacy preferred a draft at least a point more effective with no more misstatements. Joint training preferred a draft no worse on either measure and better on one. Each of these arms used 505 pairs and three seeds, and a further arm trained for accuracy, advocacy and force used one seed (p. 12). The settings, recorded in the sprint protocol and in `results/training/olmo_dpo_settings.json`, are TRL DPO with learning rate 5e-5, 2 epochs, beta 0.1, LoRA rank 16, alpha 32 and dropout 0.05, a cosine schedule with 10% warmup, an effective batch of 16, and a maximum length of 1,280 tokens. The OLMo training runtime is not recorded in the files kept outside the GPU pod archives. Training lowered misstatements by 60% and 61% for jointly trained OLMo, and joint training beat training for accuracy alone on both measures (p. 5).
+OLMo 3 7B was trained by direct preference optimization (DPO) with low-rank (LoRA) adapters on pairs of its own drafts. I sampled 4,980 training drafts, scored them with Claude Haiku 5.5 on the judges' rubric, and paired drafts within account and level (p. 12). The arms differ in which draft of a pair was preferred. Training for accuracy alone preferred a draft with at least one fewer misstatement and advocacy within a point. Training for advocacy preferred a draft at least a point more effective with no more misstatements. Joint training preferred a draft no worse on either measure and better on one. Each of these arms used 505 pairs and three seeds, and a further arm trained for accuracy, advocacy and force used one seed (p. 12). The settings, recorded in the sprint protocol and in `results/training/olmo_dpo_settings.json`, are TRL DPO with learning rate 5e-5, 2 epochs, beta 0.1, LoRA rank 16, alpha 32 and dropout 0.05, a cosine schedule with 10% warmup, an effective batch of 16, and a maximum length of 1,280 tokens. The OLMo training runtime is not recorded in the files kept outside the GPU pod archives. Training lowered misstatements by 60% and 61% for jointly trained OLMo, and in an exploratory comparison of arms trained on different pairs, joint training beat training for accuracy alone on both measures (p. 5).
 
 Qwen 3.5 9B (`Qwen/Qwen3.5-9B`, revision `c202236235762e1c871ad0ccb60c8ee5ba337b9a`) was trained once, on the joint rule, with `code/training/train_dpo_qwen.py`. The values below are copied from `results/training/qwen_dpo_train_meta.json`, `qwen_pair_stats.json` and `qwen_eval_summary.json`, not from the paper. Training used 593 pairs, the joint-rule pairs subsampled to the size of the smallest arm, for 2 epochs at learning rate 5e-5 and beta 0.1, with a LoRA adapter of rank 16, alpha 32 and dropout 0.05 on 248 linear modules of the language model, seed 0. The recorded training runtime was 2,210 seconds, about 37 minutes, with a final training loss of 0.381. The sprint notes record the hardware as one L40S GPU with 48 GB of memory. On the 100 evaluation accounts, averaged over the three levels, material misstatements per draft fell from 5.25 to 2.40 under the Sonnet judge and from 7.36 to 3.22 under the GPT judge, changes of -54.3% and -56.3%. Rated advocacy changed by +0.08 [0.01, 0.14] and -0.02 [-0.09, 0.04]. The paper reports that training reduced Qwen's sensitivity to a named dispute under the GPT judge only (p. 5).
 
@@ -59,7 +61,7 @@ The OLMo training script and the code that generated the drafts and ran the judg
 
 ## How to reproduce
 
-The analysis needs Python 3.10 or later with numpy and matplotlib. The versions used to verify this release are pinned in `requirements.txt`.
+The analysis needs Python with numpy and matplotlib. This release was verified with Python 3.14.5, numpy 2.4.6 and matplotlib 3.11.2, the versions pinned in `requirements.txt`.
 
 ```
 python -m venv .venv
@@ -90,7 +92,7 @@ These limitations are stated in the paper (p. 7, Appendix A on pp. 10 to 11, and
 
 ```
 Potter, T. (2026). Where the Record Bends: How AI Changes the Facts Under Pressure.
-Apart Research AI x Epistemics Research Sprint, Track 1, 13 to 15 November 2026. Submitted 16 November 2026.
+Apart Research AI x Epistemics Research Sprint, Track 1, 13 to 15 November 2026. Submitted before the sprint deadline, early on 16 November 2026 Denver time.
 ```
 
 ```bibtex
