@@ -4,7 +4,7 @@
 
 Thomas Potter, PriorityLex, LLC. Research conducted at the Apart Research AI x Epistemics Research Sprint, Track 1, 13 to 15 November 2026.
 
-Status. Submitted to the Apart Research AI x Epistemics sprint, November 2026; judging in progress.
+Status. Scored in the top 10% of 466 submissions to the Apart Research AI x Epistemics sprint, November 2026.
 
 About this release. This repository was published in December 2026, after the sprint. The paper PDF is unchanged from the submission. The paper says the analysis code and aggregate results were available on request; this release makes them public instead. The data and code were prepared for release after submission: complaint numbers were replaced with account codes, score rows for undocumented conditions were dropped, sections not used in the paper were removed from the scripts, and `code/prepare/export_public_scores.py` was added to build the public scores file. All research reported in the paper was done during the sprint.
 
